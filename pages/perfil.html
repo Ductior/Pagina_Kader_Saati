@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<!-- 
+    ===========================================
+    PERFIL - KADER SAATI
+    ===========================================
+    Página de perfil de usuario de la aplicación Kader Saati.
+    
+    Autor: Kader Saati Team
+    Última actualización: Octubre 2025
+-->
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página principal de Kader Saati">
+    <title>Kader Saati</title>
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Reloj interactivo de navegación -->
+    <div class="clock-container">
+        <!-- SVG principal para las manecillas -->
+        <svg id="reloj" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Círculos concéntricos del reloj -->
+            <circle class="marco-reloj" cx="200" cy="200" r="185"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="180"/>
+            <circle class="marco-reloj" cx="200" cy="200" r="135"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="130"/>
+
+            <!-- Manecillas -->
+            <polygon id="segundos" points="200,200 200,130 201,130 201,200" class="manecilla"/>
+            <polygon id="minutos" points="200,200 200,120 202,120 202,200" class="manecilla"/>
+            <polygon id="horas" points="200,200 200,120 203,120 203,200" class="manecilla"/>
+            
+            <!-- Centro -->
+            <circle cx="200" cy="200" r="10" class="centro-reloj"/>
+        </svg>
+        
+        <!-- Navegación circular con enlaces -->
+        <svg id="palabras" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Dientes dorados -->
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(180, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(240, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(300, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(0, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(60, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(120, 200, 200)"/>
+            
+            <!-- Los enlaces están posicionados en un círculo -->
+            <a href="/pages/inicio.html" class="clock-link active" aria-current="page">
+                <text x="200" y="360" transform="rotate(180, 200, 200)" class="clock-text">Inicio</text>
+            </a>
+            
+            <a href="/pages/perfil.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(240, 200, 200)" class="clock-text">Perfil</text>
+            </a>
+            
+            <a href="/pages/informacion.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(300, 200, 200)" class="clock-text">Info</text>
+            </a>
+            
+            <a href="/pages/soporte.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(0, 200, 200)" class="clock-text">Soporte</text>
+            </a>
+            
+            <a href="/pages/equipo.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(60, 200, 200)" class="clock-text">Equipo</text>
+            </a>
+            
+            <a href="/pages/donativos.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(120, 200, 200)" class="clock-text">Donativos</text>
+            </a>
+        </svg>
+    </div>
+
+    <!-- Engranaje de configuración -->
+    <div class="gear-container">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Centro del engranaje -->
+            <circle cx="50" cy="50" r="36" fill="#2a2a2a"/>
+            <!-- Círculo interior para efecto de dona -->
+            <circle cx="50" cy="50" r="21" fill="#111111"/>
+            
+            <!-- Dientes del engranaje (7 dientes) -->
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(0)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(51.43)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(102.86)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(154.29)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(205.71)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(257.14)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(308.57)" fill="#2a2a2a"/>
+
+        </svg>
+    </div>
+    <div class="titulo">
+        <h1>Kader Saati</h1>
+    </div>
+    
+    <!-- Login Form -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-box">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">Ingresar</button>
+                <p id="loginError" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="profileContainer" class="profile-container" style="display: none;">
+        <div class="profile-header">
+            <img src="../eedac1ea49ea99986c948a0b0c35a056.jpg" alt="Foto de perfil" class="profile-picture" id="profilePicture">
+            <div class="profile-info">
+                <h2 id="userName">Didi</h2>
+                <p>Correo: didi.gaming2025@gmail.com</p>
+                <p>Miembro desde: Enero 2025</p>
+                <div class="profile-actions">
+                    <button class="change-password-btn" onclick="showChangePassword()">Cambiar Contraseña</button>
+                    <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Mis Actividades Recientes</h3>
+        
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../Black_and_white_Playstation_5_base_edition_with_controller.png" alt="Sorteo de Consolas" class="panel-imagen">
+            </div>
+            <div class="contenido-panel">
+                <div class="activity-header">
+                    <h2>¡Participación en Sorteo!</h2>
+                    <span class="activity-badge sorteo">En Progreso</span>
+                </div>
+                <p>¡Te has registrado exitosamente en el sorteo de 5 Consolas Next-Gen! El sorteo cierra en 3 días. ¡Buena suerte!</p>
+                <div class="activity-meta">
+                    <span class="activity-date">Hoy, 20/11/2025</span>
+                    <span class="activity-points">+10 puntos</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../Twitch.png" alt="Torneo Twitch" class="panel-imagen">
+            </div>
+            <div class="contenido-panel">
+                <div class="activity-header">
+                    <h2>Inscripción a Torneo</h2>
+                    <span class="activity-badge torneo">Confirmado</span>
+                </div>
+                <p>¡Tu registro para el torneo exclusivo de Kader Saati x Twitch ha sido confirmado! La competencia inicia el 25/11/2025.</p>
+                <div class="activity-meta">
+                    <span class="activity-date">Ayer, 19/11/2025</span>
+                    <span class="activity-points">+25 puntos</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../maxresdefault.jpg" alt="Nuevo Peluche" class="panel-imagen">
+            </div>
+            <div class="contenido-panel">
+                <div class="activity-header">
+                    <h2>Compra Realizada</h2>
+                    <span class="activity-badge compra">Completado</span>
+                </div>
+                <p>¡Felicidades por tu compra del Peluche Oficial Kader Saati! Tu código de skin exclusiva ha sido enviado a tu correo.</p>
+                <div class="activity-meta">
+                    <span class="activity-date">18/11/2025</span>
+                    <span class="activity-points">+50 puntos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .activity-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .activity-badge.sorteo {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+        
+        .activity-badge.torneo {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+        
+        .activity-badge.compra {
+            background-color: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+        }
+        
+        .activity-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        .activity-points {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .login-box {
+            background-color: #2a2a2a;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .login-box h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background-color: #333;
+            color: #fff;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 1rem;
+            min-height: 1.5rem;
+        }
+    </style>
+
+    <script src="../script.js"></script>
+<script>
+        // Credenciales de acceso
+        const CREDENTIALS = {
+            username: 'Didi',
+            password: 'GatoArbol9'  // Contraseña segura para el usuario Didi
+        };
+
+        // Función para inicializar la página
+        function initializePage() {
+            // Asegurarse de que todos los elementos del DOM estén disponibles
+            const loginContainer = document.getElementById('loginContainer');
+            
+            if (!loginContainer) {
+                console.error('No se pudo encontrar el contenedor de login');
+                return;
+            }
+            
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            
+            if (isLoggedIn) {
+                // Si ya está autenticado, mostrar el perfil
+                showProfile();
+            } else {
+                // Mostrar el formulario de login
+                loginContainer.style.display = 'flex';
+            }
+            
+            // Cargar información del usuario
+            loadUserData();
+        }
+        
+        // Esperar a que el DOM esté completamente cargado
+        if (document.readyState === 'loading') {
+            // El DOM aún no está completamente cargado
+            document.addEventListener('DOMContentLoaded', initializePage);
+        } else {
+            // `DOMContentLoaded` ya se disparó
+            setTimeout(initializePage, 0);
+        }
+
+        // Manejar el envío del formulario de login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorElement = document.getElementById('loginError');
+            
+            // Validar credenciales exactas
+            if (username.trim() === 'Didi' && password === 'GatoArbol9') {
+                // Credenciales correctas
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+                showProfile();
+                return true;
+            }
+            
+            // Si llegamos aquí, las credenciales son incorrectas
+            errorElement.textContent = 'Usuario o contraseña incorrectos';
+            document.getElementById('password').value = ''; // Limpiar campo de contraseña
+            document.getElementById('username').focus();    // Poner foco en el campo de usuario
+            
+            // Ocultar mensaje de error después de 3 segundos
+            setTimeout(() => {
+                errorElement.textContent = '';
+            }, 3000);
+            
+            return false;
+        }
+        
+        // Mostrar el perfil y ocultar el login
+        function showProfile() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('profileContainer').style.display = 'block';
+            loadUserData();
+        }
+        
+        // Cerrar sesión y volver al login
+        function logout() {
+            // Limpiar el estado de autenticación
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            // Ocultar el perfil y mostrar el formulario de login
+            document.getElementById('profileContainer').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'flex';
+            
+            // Limpiar los campos del formulario
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginError').textContent = '';
+            
+            // Enfocar el campo de usuario
+            document.getElementById('username').focus();
+        }
+        
+        // Cargar datos del usuario
+        function loadUserData() {
+            const username = localStorage.getItem('username') || 'Didi';
+            document.getElementById('userName').textContent = username;
+            
+            // Cargar imagen de perfil si existe, de lo contrario usar la predeterminada
+            const savedImage = localStorage.getItem('profileImage') || '../eedac1ea49ea99986c948a0b0c35a056.jpg';
+            document.getElementById('profilePicture').src = savedImage;
+            
+            // Configurar evento para cambiar imagen de perfil
+            document.getElementById('profilePicture').addEventListener('click', function() {
+                const newImage = prompt('Ingrese la URL de su nueva imagen de perfil:');
+                if (newImage) {
+                    this.src = newImage;
+                    localStorage.setItem('profileImage', newImage);
+                }
+            });
+        }
+        
+        // Función para mostrar el formulario de cambio de contraseña
+        function showChangePassword() {
+            const newPassword = prompt('Ingrese su nueva contraseña:');
+            if (newPassword) {
+                alert('¡Contraseña cambiada exitosamente!');
+            }
+        }
+    </script>
+</body>
+</html>

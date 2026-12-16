@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<!-- 
+    ===========================================
+    EQUIPO - KADER SAATI
+    ===========================================
+    Página que muestra información sobre el equipo de desarrollo.
+    Incluye un reloj interactivo en la parte superior.
+    
+    Autor: Kader Saati Team
+    Última actualización: Octubre 2025
+-->
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página principal de Kader Saati">
+    <title>Kader Saati</title>
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Reloj interactivo de navegación -->
+    <div class="clock-container">
+        <!-- SVG principal para las manecillas -->
+        <svg id="reloj" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Círculos concéntricos del reloj -->
+            <circle class="marco-reloj" cx="200" cy="200" r="185"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="180"/>
+            <circle class="marco-reloj" cx="200" cy="200" r="135"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="130"/>
+
+            <!-- Manecillas -->
+            <polygon id="segundos" points="200,200 200,130 201,130 201,200" class="manecilla"/>
+            <polygon id="minutos" points="200,200 200,120 202,120 202,200" class="manecilla"/>
+            <polygon id="horas" points="200,200 200,120 203,120 203,200" class="manecilla"/>
+            
+            <!-- Centro -->
+            <circle cx="200" cy="200" r="10" class="centro-reloj"/>
+        </svg>
+        
+        <!-- Navegación circular con enlaces -->
+        <svg id="palabras" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Dientes dorados -->
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(180, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(240, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(300, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(0, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(60, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(120, 200, 200)"/>
+            
+            <!-- Los enlaces están posicionados en un círculo -->
+            <a href="/pages/inicio.html" class="clock-link active" aria-current="page">
+                <text x="200" y="360" transform="rotate(180, 200, 200)" class="clock-text">Inicio</text>
+            </a>
+            
+            <a href="/pages/perfil.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(240, 200, 200)" class="clock-text">Perfil</text>
+            </a>
+            
+            <a href="/pages/informacion.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(300, 200, 200)" class="clock-text">Info</text>
+            </a>
+            
+            <a href="/pages/soporte.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(0, 200, 200)" class="clock-text">Soporte</text>
+            </a>
+            
+            <a href="/pages/equipo.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(60, 200, 200)" class="clock-text">Equipo</text>
+            </a>
+            
+            <a href="/pages/donativos.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(120, 200, 200)" class="clock-text">Donativos</text>
+            </a>
+        </svg>
+    </div>
+
+    <!-- Engranaje de configuración -->
+    <div class="gear-container">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Centro del engranaje -->
+            <circle cx="50" cy="50" r="36" fill="#2a2a2a"/>
+            <!-- Círculo interior para efecto de dona -->
+            <circle cx="50" cy="50" r="21" fill="#111111"/>
+            
+            <!-- Dientes del engranaje (7 dientes) -->
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(0)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(51.43)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(102.86)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(154.29)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(205.71)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(257.14)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(308.57)" fill="#2a2a2a"/>
+
+        </svg>
+    </div>
+    <!-- Título principal de la página -->
+    <header class="titulo">
+        <h1>Kader Saati</h1>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="team-container">
+        <h2>Nuestros Equipos</h2>
+        
+        <!-- Pestañas de navegación -->
+        <div class="team-tabs">
+            <button class="tab-button active" onclick="showTeam('team1')">Dragones Dorados</button>
+            <button class="tab-button" onclick="showTeam('team2')">Fénix Nocturnos</button>
+            <button class="tab-button" onclick="showTeam('team3')">Tigres de Acero</button>
+            <button class="tab-button" onclick="showTeam('team4')">Lobos Estelares</button>
+        </div>
+        
+        <!-- Equipo 1: Dragones Dorados -->
+        <div id="team1" class="team-content active">
+            <h3>Dragones Dorados</h3>
+            <div class="team-members">
+                <!-- Línea Oro -->
+                <div class="member-card" onclick="showMemberProfile('dragon1')">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Línea Oro">
+                    <h4>Clara "Estrella" Núñez</h4>
+                    <p>"Líder de Dragones Dorados"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                        <a href="#" class="social-icon twitch">🎮</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('dragon1')">👍 <span id="likes-dragon1">0</span></button>
+                    </div>
+                </div>
+                <!-- Línea Exp -->
+                <div class="member-card" onclick="showMemberProfile('dragon2')">
+                    <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Línea Exp">
+                    <h4>Raúl "Trueno" Ortiz</h4>
+                    <p>"El poder de la tormenta"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('dragon2')">👍 <span id="likes-dragon2">0</span></button>
+                    </div>
+                </div>
+                <!-- Línea Media -->
+                <div class="member-card" onclick="showMemberProfile('dragon3')">
+                    <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Línea Media">
+                    <h4>Victoria "Rayo" Bravo</h4>
+                    <p>"Velocidad letal"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('dragon3')">👍 <span id="likes-dragon3">0</span></button>
+                    </div>
+                </div>
+                <!-- Jungla -->
+                <div class="member-card" onclick="showMemberProfile('dragon4')">
+                    <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Jungla">
+                    <h4>Samuel "Fénix" Gil</h4>
+                    <p>"Renaceré más fuerte"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitch">🎮</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('dragon4')">👍 <span id="likes-dragon4">0</span></button>
+                    </div>
+                </div>
+                <!-- Recorrer -->
+                <div class="member-card" onclick="showMemberProfile('dragon5')">
+                    <img src="https://randomuser.me/api/portraits/women/3.jpg" alt="Recorrer">
+                    <h4>Gisela "Tormenta" Otero</h4>
+                    <p>"Fuerza imparable"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('dragon5')">👍 <span id="likes-dragon5">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Equipo 2: Fénix Nocturnos (similar structure) -->
+        <div id="team2" class="team-content">
+            <h3>Fénix Nocturnos</h3>
+            <div class="team-members">
+                <!-- Similar structure as team1 with different members -->
+                <div class="member-card" onclick="showMemberProfile('fenix1')">
+                    <img src="https://randomuser.me/api/portraits/men/4.jpg" alt="Línea Oro">
+                    <h4>Pablo "Titanio" Castillo</h4>
+                    <p>"Líder de Fénix Nocturnos"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('fenix1')">👍 <span id="likes-fenix1">0</span></button>
+                    </div>
+                </div>
+                <!-- Línea Exp -->
+                <div class="member-card" onclick="showMemberProfile('fenix2')">
+                    <img src="https://randomuser.me/api/portraits/women/4.jpg" alt="Línea Exp">
+                    <h4>Héctor "Halcón" Solís</h4>
+                    <p>"Vista de águila"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon twitch">🎮</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('fenix2')">👍 <span id="likes-fenix2">0</span></button>
+                    </div>
+                </div>
+                
+                <!-- Línea Media -->
+                <div class="member-card" onclick="showMemberProfile('fenix3')">
+                    <img src="https://randomuser.me/api/portraits/women/5.jpg" alt="Línea Media">
+                    <h4>Laura "Flecha" Acosta</h4>
+                    <p>"Precisión letal"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('fenix3')">👍 <span id="likes-fenix3">0</span></button>
+                    </div>
+                </div>
+                
+                <!-- Jungla -->
+                <div class="member-card" onclick="showMemberProfile('fenix4')">
+                    <img src="https://randomuser.me/api/portraits/men/5.jpg" alt="Jungla">
+                    <h4>Mario "Huracán" Salazar</h4>
+                    <p>"Fuerza natural"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitch">🎮</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('fenix4')">👍 <span id="likes-fenix4">0</span></button>
+                    </div>
+                </div>
+                
+                <!-- Recorrer -->
+                <div class="member-card" onclick="showMemberProfile('fenix5')">
+                    <img src="https://randomuser.me/api/portraits/women/6.jpg" alt="Recorrer">
+                    <h4>Florencia "Brisa" Vidal</h4>
+                    <p>"Suave pero mortal"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('fenix5')">👍 <span id="likes-fenix5">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Equipo 3: Tigres de Acero -->
+        <div id="team3" class="team-content">
+            <h3>Tigres de Acero</h3>
+            <div class="team-members">
+                <div class="member-card" onclick="showMemberProfile('tigre1')">
+                    <img src="https://randomuser.me/api/portraits/men/6.jpg" alt="Línea Oro">
+                    <h4>Jorge "Colmillo" Mendoza</h4>
+                    <p>"Líder de Tigres de Acero"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon twitch">🎮</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('tigre1')">👍 <span id="likes-tigre1">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('tigre2')">
+                    <img src="https://randomuser.me/api/portraits/men/7.jpg" alt="Línea Exp">
+                    <h4>Sergio "Eclipse" Luna</h4>
+                    <p>"Oscuridad total"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('tigre2')">👍 <span id="likes-tigre2">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('tigre3')">
+                    <img src="https://randomuser.me/api/portraits/women/7.jpg" alt="Línea Media">
+                    <h4>Daniela "Relámpago" Ramos</h4>
+                    <p>"Rápida como el rayo"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('tigre3')">👍 <span id="likes-tigre3">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('tigre4')">
+                    <img src="https://randomuser.me/api/portraits/men/8.jpg" alt="Jungla">
+                    <h4>Andrés "Torbellino" Cordero</h4>
+                    <p>"Caos controlado"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitch">🎮</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('tigre4')">👍 <span id="likes-tigre4">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('tigre5')">
+                    <img src="https://randomuser.me/api/portraits/women/8.jpg" alt="Recorrer">
+                    <h4>Belén "Aurora" Moya</h4>
+                    <p>"Belleza letal"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('tigre5')">👍 <span id="likes-tigre5">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Equipo 4: Lobos Estelares -->
+        <div id="team4" class="team-content">
+            <h3>Lobos Estelares</h3>
+            <div class="team-members">
+                <div class="member-card" onclick="showMemberProfile('lobo1')">
+                    <img src="https://randomuser.me/api/portraits/women/9.jpg" alt="Línea Oro">
+                    <h4>Elena "Luna" Aguilar</h4>
+                    <p>"Líder de Lobos Estelares"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('lobo1')">👍 <span id="likes-lobo1">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('lobo2')">
+                    <img src="https://randomuser.me/api/portraits/men/9.jpg" alt="Línea Exp">
+                    <h4>Ignacio "Meteoro" Herrera</h4>
+                    <p>"Impacto estelar"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon twitch">🎮</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('lobo2')">👍 <span id="likes-lobo2">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('lobo3')">
+                    <img src="https://randomuser.me/api/portraits/women/10.jpg" alt="Línea Media">
+                    <h4>Angélica "Cometa" Blanco</h4>
+                    <p>"Estela de fuego"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('lobo3')">👍 <span id="likes-lobo3">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('lobo4')">
+                    <img src="https://randomuser.me/api/portraits/men/10.jpg" alt="Jungla">
+                    <h4>Enrique "Fénix" Peñalba</h4>
+                    <p>"Renacer de las cenizas"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitch">🎮</a>
+                        <a href="#" class="social-icon instagram">📷</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('lobo4')">👍 <span id="likes-lobo4">0</span></button>
+                    </div>
+                </div>
+                
+                <div class="member-card" onclick="showMemberProfile('lobo5')">
+                    <img src="https://randomuser.me/api/portraits/women/11.jpg" alt="Recorrer">
+                    <h4>Antonia "Tormenta" Suárez</h4>
+                    <p>"Furia natural"</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon twitter">🐦</a>
+                        <a href="#" class="social-icon youtube">▶️</a>
+                    </div>
+                    <div class="like-container">
+                        <button class="like-btn" onclick="event.stopPropagation(); likeMember('lobo5')">👍 <span id="likes-lobo5">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal para perfiles -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="memberProfile">
+                <!-- Content will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        /* Estilos generales */
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        /* Estilos de pestañas */
+        .team-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .tab-button {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .tab-button:hover {
+            background: #555;
+        }
+        
+        .tab-button.active {
+            background: #f0c14b;
+            color: #111;
+        }
+        
+        /* Estilos de tarjetas de miembro */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .member-card {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .member-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #f0c14b;
+        }
+        
+        .member-card h4 {
+            margin: 10px 0 5px;
+            color: #f0c14b;
+        }
+        
+        .member-card p {
+            color: #aaa;
+            font-style: italic;
+            font-size: 0.9em;
+            min-height: 40px;
+        }
+        
+        .social-links {
+            margin: 15px 0;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            margin: 0 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .twitter { background: #1DA1F2; }
+        .instagram { background: #E1306C; }
+        .twitch { background: #9146FF; }
+        .youtube { background: #FF0000; }
+        
+        /* Estilos para el contador de likes */
+        .like-container {
+            margin-top: 10px;
+        }
+        
+        .like-btn {
+            background: #333;
+            border: none;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .like-btn:hover {
+            background: #555;
+        }
+        
+        .like-btn.active {
+            background: #ff4d4d;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        .like-btn.active .like-icon {
+            animation: pulse 0.5s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Estilos para el modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background: #2a2a2a;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            color: #fff;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #fff;
+        }
+        
+        .close-btn:hover {
+            color: #f0c14b;
+        }
+        
+        /* Estilos para el perfil en el modal */
+        #memberProfile {
+            text-align: center;
+        }
+        
+        #memberProfile img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 4px solid #f0c14b;
+        }
+        
+        #memberProfile h2 {
+            color: #f0c14b;
+            margin-bottom: 10px;
+        }
+        
+        #memberProfile .role {
+            color: #aaa;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        #memberProfile .bio {
+            text-align: left;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            .team-members {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .member-card {
+                padding: 15px 10px;
+            }
+            
+            .member-card img {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .member-card h4 {
+                font-size: 0.9em;
+            }
+            
+            .member-card p {
+                font-size: 0.8em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .team-tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .tab-button {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+    
+    <!-- Scripts -->
+    <script>
+        // Datos de los miembros del equipo (simulando una base de datos)
+        const teamMembers = {
+            // Dragones Dorados
+            'dragon1': {
+                name: 'Clara "Estrella" Núñez',
+                role: 'Líder - Línea Oro',
+                image: 'https://randomuser.me/api/portraits/men/1.jpg',
+                quote: '"Líder de Dragones Dorados"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'instagram', url: '#' },
+                    { type: 'twitch', url: '#' }
+                ],
+                bio: 'Líder carismática con una visión estratégica excepcional. Clara ha guiado a su equipo a múltiples victorias con su precisión en la línea de oro y su capacidad para mantener la calma bajo presión.',
+                email: 'clara.estrella@kadersaati.com',
+                likes: 0
+            },
+            'dragon2': {
+                name: 'Raúl "Trueno" Ortiz',
+                role: 'Línea Exp',
+                image: 'https://randomuser.me/api/portraits/women/1.jpg',
+                quote: '"El poder de la tormenta"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Conocido por su estilo de juego agresivo y contundente. Raúl domina la línea de experiencia con una combinación de fuerza bruta y estrategia calculada.',
+                email: 'tempestad.lopez@kadersaati.com',
+                likes: 0
+            },
+            'dragon3': {
+                name: 'Victoria "Rayo" Bravo',
+                role: 'Línea Media',
+                image: 'https://randomuser.me/api/portraits/women/2.jpg',
+                quote: '"Velocidad letal"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Conocida por sus movimientos rápidos y precisos en la línea media. Victoria domina el ritmo del juego con su agilidad y toma de decisiones instantáneas.',
+                email: 'victoria.rayo@kadersaati.com',
+                likes: 0
+            },
+            'dragon4': {
+                name: 'Samuel "Fénix" Gil',
+                role: 'Jungla',
+                image: 'https://randomuser.me/api/portraits/men/3.jpg',
+                quote: '"Renaceré más fuerte"',
+                social: [
+                    { type: 'twitch', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Maestro del control de la jungla, Samuel tiene una capacidad asombrosa para recuperarse de situaciones difíciles y volver más fuerte que nunca.',
+                email: 'samuel.fenix@kadersaati.com',
+                likes: 0
+            },
+            'dragon5': {
+                name: 'Gisela "Tormenta" Otero',
+                role: 'Recorrer',
+                image: 'https://randomuser.me/api/portraits/women/3.jpg',
+                quote: '"Fuerza imparable"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Soporte con una presencia imponente, Gisela protege a su equipo con la fuerza de una tormenta, siendo un muro inquebrantable para sus aliados.',
+                email: 'gisela.tormenta@kadersaati.com',
+                likes: 0
+            },
+            
+            // Fénix Nocturnos
+            'fenix1': {
+                name: 'Pablo "Titanio" Castillo',
+                role: 'Líder - Línea Oro',
+                image: 'https://randomuser.me/api/portraits/men/4.jpg',
+                quote: '"Líder de Fénix Nocturnos"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Líder estratégico con una resistencia inquebrantable. Pablo guía a su equipo con determinación y una voluntad de acero, siendo un pilar en la línea de oro.',
+                email: 'pablo.titanio@kadersaati.com',
+                likes: 0
+            },
+            'fenix2': {
+                name: 'Héctor "Halcón" Solís',
+                role: 'Línea Exp',
+                image: 'https://randomuser.me/api/portraits/women/4.jpg',
+                quote: '"Vista de águila"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'twitch', url: '#' }
+                ],
+                bio: 'Con una visión de juego excepcional, Héctor anticipa los movimientos del enemigo y domina la línea de experiencia con precisión quirúrgica.',
+                email: 'hector.halcon@kadersaati.com',
+                likes: 0
+            },
+            'fenix3': {
+                name: 'Laura "Flecha" Acosta',
+                role: 'Línea Media',
+                image: 'https://randomuser.me/api/portraits/women/5.jpg',
+                quote: '"Precisión letal"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Precisa y metódica, Laura domina la línea media con una puntería excepcional y una capacidad asombrosa para leer el juego.',
+                email: 'laura.flecha@kadersaati.com',
+                likes: 0
+            },
+            'fenix4': {
+                name: 'Mario "Huracán" Salazar',
+                role: 'Jungla',
+                image: 'https://randomuser.me/api/portraits/men/5.jpg',
+                quote: '"Fuerza natural"',
+                social: [
+                    { type: 'twitch', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Como un huracán, Mario arrasa con todo a su paso en la jungla. Su estilo de juego agresivo y enérgico lo convierte en una fuerza de la naturaleza.',
+                email: 'mario.huracan@kadersaati.com',
+                likes: 0
+            },
+            'fenix5': {
+                name: 'Florencia "Brisa" Vidal',
+                role: 'Recorrer',
+                image: 'https://randomuser.me/api/portraits/women/6.jpg',
+                quote: '"Suave pero mortal"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Su estilo de juego fluido y elegante esconde una jugadora letal. Florencia protege a su equipo con movimientos sutiles pero efectivos.',
+                email: 'florencia.brisa@kadersaati.com',
+                likes: 0
+            },
+            
+            // Tigres de Acero
+            'tigre1': {
+                name: 'Jorge "Colmillo" Mendoza',
+                role: 'Líder - Línea Oro',
+                image: 'https://randomuser.me/api/portraits/men/6.jpg',
+                quote: '"Líder de Tigres de Acero"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'twitch', url: '#' }
+                ],
+                bio: 'Líder feroz y estratégico, Jorge guía a los Tigres de Acero con determinación implacable. Su dominio de la línea de oro es legendario.',
+                email: 'jorge.colmillo@kadersaati.com',
+                likes: 0
+            },
+            'tigre2': {
+                name: 'Sergio "Eclipse" Luna',
+                role: 'Línea Exp',
+                image: 'https://randomuser.me/api/portraits/men/7.jpg',
+                quote: '"Oscuridad total"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Maestro del sigilo y la sorpresa, Sergio domina la línea de experiencia con movimientos precisos y una presencia imponente que eclipsa a sus rivales.',
+                email: 'sergio.eclipse@kadersaati.com',
+                likes: 0
+            },
+            'tigre3': {
+                name: 'Daniela "Relámpago" Ramos',
+                role: 'Línea Media',
+                image: 'https://randomuser.me/api/portraits/women/7.jpg',
+                quote: '"Rápida como el rayo"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Con una velocidad de reacción asombrosa, Daniela ilumina la línea media con jugadas rápidas y precisas que dejan a sus oponentes atónitos.',
+                email: 'daniela.relampago@kadersaati.com',
+                likes: 0
+            },
+            'tigre4': {
+                name: 'Andrés "Torbellino" Cordero',
+                role: 'Jungla',
+                image: 'https://randomuser.me/api/portraits/men/8.jpg',
+                quote: '"Caos controlado"',
+                social: [
+                    { type: 'twitch', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Como un torbellino, Andrés arrasa con todo a su paso en la jungla. Su estilo de juego caótico pero controlado desestabiliza incluso a los equipos más organizados.',
+                email: 'andres.torbellino@kadersaati.com',
+                likes: 0
+            },
+            'tigre5': {
+                name: 'Belén "Aurora" Moya',
+                role: 'Recorrer',
+                image: 'https://randomuser.me/api/portraits/women/8.jpg',
+                quote: '"Belleza letal"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Con una gracia y precisión asombrosas, Belén ilumina el campo de batalla con su juego de apoyo, siendo un faro de esperanza para su equipo en las situaciones más oscuras.',
+                email: 'belen.aurora@kadersaati.com',
+                likes: 0
+            },
+            
+            // Lobos Estelares
+            'lobo1': {
+                name: 'Elena "Luna" Aguilar',
+                role: 'Líder - Línea Oro',
+                image: 'https://randomuser.me/api/portraits/women/9.jpg',
+                quote: '"Líder de Lobos Estelares"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Líder visionaria que guía a su manada con sabiduría y determinación. Elena brilla con luz propia en la línea de oro, inspirando a su equipo a alcanzar las estrellas.',
+                email: 'elena.luna@kadersaati.com',
+                likes: 0
+            },
+            'lobo2': {
+                name: 'Ignacio "Meteoro" Herrera',
+                role: 'Línea Exp',
+                image: 'https://randomuser.me/api/portraits/men/9.jpg',
+                quote: '"Impacto estelar"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'twitch', url: '#' }
+                ],
+                bio: 'Como un meteoro, Ignacio impacta con fuerza en la línea de experiencia, dejando una estela de jugadas espectaculares que iluminan el campo de batalla.',
+                email: 'ignacio.meteoro@kadersaati.com',
+                likes: 0
+            },
+            'lobo3': {
+                name: 'Angélica "Cometa" Blanco',
+                role: 'Línea Media',
+                image: 'https://randomuser.me/api/portraits/women/10.jpg',
+                quote: '"Estela de fuego"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Dejando una estela de jugadas impresionantes, Angélica ilumina la línea media con su estilo de juego dinámico y su capacidad para sorprender a sus oponentes.',
+                email: 'angelica.cometa@kadersaati.com',
+                likes: 0
+            },
+            'lobo4': {
+                name: 'Enrique "Fénix" Peñalba',
+                role: 'Jungla',
+                image: 'https://randomuser.me/api/portraits/men/10.jpg',
+                quote: '"Renacer de las cenizas"',
+                social: [
+                    { type: 'twitch', url: '#' },
+                    { type: 'instagram', url: '#' }
+                ],
+                bio: 'Como el ave fénix, Enrique resurge más fuerte después de cada caída. Su dominio de la jungla y su capacidad de adaptación lo convierten en un oponente temible.',
+                email: 'enrique.fenix@kadersaati.com',
+                likes: 0
+            },
+            'lobo5': {
+                name: 'Antonia "Tormenta" Suárez',
+                role: 'Recorrer',
+                image: 'https://randomuser.me/api/portraits/women/11.jpg',
+                quote: '"Furia natural"',
+                social: [
+                    { type: 'twitter', url: '#' },
+                    { type: 'youtube', url: '#' }
+                ],
+                bio: 'Con la fuerza de una tormenta, Antonia protege a su equipo con una combinación de agresividad y precisión, siendo un muro inquebrantable para sus enemigos.',
+                email: 'antonia.tormenta@kadersaati.com',
+                likes: 0
+            },
+            
+        };
+
+        // Mostrar/ocultar equipos
+        function showTeam(teamId) {
+            try {
+                // Ocultar todos los equipos
+                const teams = document.querySelectorAll('.team-content');
+                teams.forEach(team => {
+                    team.classList.remove('active');
+                });
+                
+                // Desactivar todos los botones de pestaña
+                const tabButtons = document.querySelectorAll('.tab-button');
+                tabButtons.forEach(button => {
+                    button.classList.remove('active');
+                });
+                
+                // Mostrar el equipo seleccionado
+                const selectedTeam = document.getElementById(teamId);
+                if (selectedTeam) {
+                    selectedTeam.classList.add('active');
+                } else {
+                    console.error('No se encontró el equipo con ID:', teamId);
+                    return; // Salir si no se encuentra el equipo
+                }
+                
+                // Activar el botón de pestaña correspondiente
+                const buttons = document.querySelectorAll('.tab-button');
+                buttons.forEach(button => {
+                    const onClickAttr = button.getAttribute('onclick') || '';
+                    if (onClickAttr.includes(teamId)) {
+                        button.classList.add('active');
+                    }
+                });
+                
+                // Guardar la pestaña activa en localStorage
+                localStorage.setItem('activeTeamTab', teamId);
+                
+            } catch (error) {
+                console.error('Error al cambiar de pestaña:', error);
+            }
+        }
+        
+        // Mostrar perfil del miembro
+        function showMemberProfile(memberId) {
+            const member = teamMembers[memberId];
+            if (!member) return;
+            
+            const modal = document.getElementById('memberModal');
+            const profileContent = `
+                <img src="${member.image}" alt="${member.name}">
+                <h2>${member.name}</h2>
+                <div class="role">${member.role}</div>
+                <p class="quote">${member.quote}</p>
+                
+                <div class="social-links" style="margin: 20px 0;">
+                    ${member.social.map(social => 
+                        `<a href="${social.url}" class="social-icon ${social.type}" target="_blank">
+                            ${social.type === 'twitter' ? '🐦' : 
+                              social.type === 'instagram' ? '📷' : 
+                              social.type === 'twitch' ? '🎮' : '▶️'}
+                        </a>`
+                    ).join('')}
+                </div>
+                
+                <div class="bio">
+                    <h3>Biografía</h3>
+                    <p>${member.bio}</p>
+                    
+                    <h3>Contacto</h3>
+                    <p>Email: <a href="mailto:${member.email}" style="color: #f0c14b;">${member.email}</a></p>
+                </div>
+                
+                <div class="like-container" style="margin-top: 20px;">
+                    <button class="like-btn" onclick="likeMember('${memberId}')">
+                        👍 <span id="modal-likes-${memberId}">${member.likes}</span>
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('memberProfile').innerHTML = profileContent;
+            modal.style.display = 'block';
+            
+            // Actualizar contador de likes en el modal
+            updateLikesDisplay(memberId);
+        }
+        
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('memberModal').style.display = 'none';
+        }
+        
+        // Sistema de likes con toggle
+        function likeMember(memberId) {
+            // Obtener likes actuales del localStorage o inicializar
+            let likes = JSON.parse(localStorage.getItem('teamLikes')) || {};
+            let userLikes = JSON.parse(localStorage.getItem('userLikes')) || {};
+            
+            if (!teamMembers[memberId]) return; // Verificar que el miembro exista
+            
+            // Verificar si el usuario ya dio like a este miembro
+            const hasLiked = userLikes[memberId] === true;
+            
+            // Actualizar contador de likes
+            if (hasLiked) {
+                // Quitar like
+                likes[memberId] = Math.max(0, (likes[memberId] || 0) - 1);
+                userLikes[memberId] = false;
+            } else {
+                // Agregar like
+                likes[memberId] = (likes[memberId] || 0) + 1;
+                userLikes[memberId] = true;
+            }
+            
+            teamMembers[memberId].likes = likes[memberId];
+            
+            // Guardar en localStorage
+            localStorage.setItem('teamLikes', JSON.stringify(likes));
+            localStorage.setItem('userLikes', JSON.stringify(userLikes));
+            
+            // Actualizar la visualización
+            updateLikesDisplay(memberId);
+            
+            // Actualizar botón de like
+            const likeBtn = document.querySelector(`[onclick*="likeMember('${memberId}')"]`);
+            if (likeBtn) {
+                likeBtn.classList.toggle('active', !hasLiked);
+                
+                // Animación
+                const likeIcon = likeBtn.querySelector('.like-icon');
+                if (likeIcon) {
+                    likeIcon.textContent = hasLiked ? '🤍' : '❤️';
+                    likeIcon.style.transform = 'scale(1.5)';
+                    setTimeout(() => {
+                        likeIcon.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }
+        }
+        
+        // Actualizar visualización de likes
+        function updateLikesDisplay(memberId) {
+            const likes = JSON.parse(localStorage.getItem('teamLikes')) || {};
+            const userLikes = JSON.parse(localStorage.getItem('userLikes')) || {};
+            const likeCount = likes[memberId] || 0;
+            const hasLiked = userLikes[memberId] === true;
+            
+            // Actualizar en la tarjeta
+            const cardLikeElement = document.getElementById(`likes-${memberId}`);
+            const likeBtn = document.querySelector(`[onclick*="likeMember('${memberId}')"]`);
+            
+            if (cardLikeElement) {
+                cardLikeElement.textContent = likeCount;
+            }
+            
+            if (likeBtn) {
+                const likeIcon = likeBtn.querySelector('.like-icon');
+                if (likeIcon) {
+                    likeIcon.textContent = hasLiked ? '❤️' : '🤍';
+                }
+                likeBtn.classList.toggle('active', hasLiked);
+            }
+            
+            // Actualizar en el modal si está abierto
+            const modal = document.getElementById('memberModal');
+            if (modal.style.display === 'block') {
+                const modalLikeElement = document.getElementById('modalLikes');
+                const modalLikeBtn = document.querySelector('.modal-like-btn');
+                
+                if (modalLikeElement) {
+                    modalLikeElement.textContent = likeCount;
+                }
+                
+                if (modalLikeBtn) {
+                    const modalLikeIcon = modalLikeBtn.querySelector('.like-icon');
+                    if (modalLikeIcon) {
+                        modalLikeIcon.textContent = hasLiked ? '❤️' : '🤍';
+                    }
+                    modalLikeBtn.classList.toggle('active', hasLiked);
+                }
+            }      
+        }
+        
+        // Cerrar el modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modal = document.getElementById('memberModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+        
+        // Inicialización de la página
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de equipo cargada correctamente');
+            
+            // Activar la primera pestaña por defecto si no hay una activa
+            const activeTab = localStorage.getItem('activeTeamTab') || 'team1';
+            const firstTeamContent = document.querySelector('.team-content');
+            const firstTabButton = document.querySelector('.tab-button');
+            
+            // Asegurarse de que solo un equipo esté visible al cargar
+            document.querySelectorAll('.team-content').forEach(team => {
+                team.classList.remove('active');
+            });
+            
+            // Activar el equipo guardado o el primero por defecto
+            const teamToShow = document.getElementById(activeTab) || firstTeamContent;
+            if (teamToShow) {
+                teamToShow.classList.add('active');
+            }
+            
+            // Activar el botón de pestaña correspondiente
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+                const teamId = button.getAttribute('onclick').match(/'([^']+)'/)[1];
+                if (teamId === activeTab || (!activeTab && teamId === 'team1')) {
+                    button.classList.add('active');
+                }
+            });
+            
+            // Cargar la pestaña activa guardada o mostrar la primera por defecto
+            const savedTab = localStorage.getItem('activeTeamTab') || 'team1';
+            showTeam(savedTab);
+            
+            // Inicializar contadores de likes
+            Object.keys(teamMembers).forEach(memberId => {
+                updateLikesDisplay(memberId);
+            });
+        });
+    </script>
+    
+    <!-- Script principal de la aplicación -->
+    <script src="../script.js"></script>
+</body>
+</html>

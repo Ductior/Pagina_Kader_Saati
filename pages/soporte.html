@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- 
+    ===========================================
+    SOPORTE - KADER SAATI
+    ===========================================
+    Página de soporte para usuarios de Kader Saati.
+    
+    Autor: Kader Saati Team
+    Última actualización: Octubre 2025
+-->
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página principal de Kader Saati">
+    <title>Kader Saati</title>
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Reloj interactivo de navegación -->
+    <div class="clock-container">
+        <!-- SVG principal para las manecillas -->
+        <svg id="reloj" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Círculos concéntricos del reloj -->
+            <circle class="marco-reloj" cx="200" cy="200" r="185"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="180"/>
+            <circle class="marco-reloj" cx="200" cy="200" r="135"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="130"/>
+
+            <!-- Manecillas -->
+            <polygon id="segundos" points="200,200 200,130 201,130 201,200" class="manecilla"/>
+            <polygon id="minutos" points="200,200 200,120 202,120 202,200" class="manecilla"/>
+            <polygon id="horas" points="200,200 200,120 203,120 203,200" class="manecilla"/>
+            
+            <!-- Centro -->
+            <circle cx="200" cy="200" r="10" class="centro-reloj"/>
+        </svg>
+        
+        <!-- Navegación circular con enlaces -->
+        <svg id="palabras" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Dientes dorados -->
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(180, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(240, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(300, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(0, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(60, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(120, 200, 200)"/>
+            
+            <!-- Los enlaces están posicionados en un círculo -->
+            <a href="/pages/inicio.html" class="clock-link active" aria-current="page">
+                <text x="200" y="360" transform="rotate(180, 200, 200)" class="clock-text">Inicio</text>
+            </a>
+            
+            <a href="/pages/perfil.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(240, 200, 200)" class="clock-text">Perfil</text>
+            </a>
+            
+            <a href="/pages/informacion.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(300, 200, 200)" class="clock-text">Info</text>
+            </a>
+            
+            <a href="/pages/soporte.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(0, 200, 200)" class="clock-text">Soporte</text>
+            </a>
+            
+            <a href="/pages/equipo.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(60, 200, 200)" class="clock-text">Equipo</text>
+            </a>
+            
+            <a href="/pages/donativos.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(120, 200, 200)" class="clock-text">Donativos</text>
+            </a>
+        </svg>
+    </div>
+
+    <!-- Engranaje de configuración -->
+    <div class="gear-container">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Centro del engranaje -->
+            <circle cx="50" cy="50" r="36" fill="#2a2a2a"/>
+            <!-- Círculo interior para efecto de dona -->
+            <circle cx="50" cy="50" r="21" fill="#111111"/>
+            
+            <!-- Dientes del engranaje (7 dientes) -->
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(0)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(51.43)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(102.86)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(154.29)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(205.71)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(257.14)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(308.57)" fill="#2a2a2a"/>
+
+        </svg>
+    </div>
+    <div class="titulo">
+        <h1>Kader Saati</h1>
+    </div>
+    <div class="support-container">
+        <h1>Contactar a Soporte</h1>
+        <p>Por favor completa el siguiente formulario y nuestro equipo se pondrá en contacto contigo lo antes posible.</p>
+        
+        <form id="supportForm" class="support-form">
+            <div class="form-group">
+                <label for="name">Nombre completo</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Asunto</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Mensaje</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            
+            <div class="file-upload">
+                <label class="file-upload-label">
+                    <span id="fileLabel">Arrastra archivos aquí o haz clic para seleccionar</span>
+                    <input type="file" id="fileInput" class="file-upload-input" multiple>
+                </label>
+                <div id="fileName" class="file-name">Ningún archivo seleccionado</div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Enviar mensaje</button>
+        </form>
+        
+        <div id="successMessage" class="success-message">
+            ¡Gracias por contactarnos! Hemos recibido tu mensaje y nos pondremos en contacto contigo pronto.
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('fileInput');
+            const fileName = document.getElementById('fileName');
+            const supportForm = document.getElementById('supportForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Manejar la selección de archivos
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    if (this.files.length === 1) {
+                        fileName.textContent = `Archivo seleccionado: ${this.files[0].name}`;
+                    } else {
+                        fileName.textContent = `${this.files.length} archivos seleccionados`;
+                    }
+                } else {
+                    fileName.textContent = 'Ningún archivo seleccionado';
+                }
+            });
+            
+            // Manejar el envío del formulario
+            supportForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Aquí iría el código para enviar el formulario al servidor
+                // Por ahora, solo mostramos el mensaje de éxito
+                supportForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Opcional: Limpiar el formulario después de enviar
+                setTimeout(() => {
+                    supportForm.reset();
+                    fileName.textContent = 'Ningún archivo seleccionado';
+                    supportForm.style.display = 'flex';
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+            
+            // Permitir arrastrar y soltar archivos
+            const dropArea = document.querySelector('.file-upload-label');
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropArea.style.backgroundColor = '#e6e6e6';
+                dropArea.style.borderColor = '#888';
+            }
+            
+            function unhighlight() {
+                dropArea.style.backgroundColor = '#f0f0f0';
+                dropArea.style.borderColor = '#aaa';
+            }
+            
+            dropArea.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                fileInput.files = files;
+                
+                // Disparar el evento change manualmente
+                const event = new Event('change');
+                fileInput.dispatchEvent(event);
+            }
+        });
+    </script>
+        <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<!-- 
+    ===========================================
+    INICIO - KADER SAATI
+    ===========================================
+    Página principal de la aplicación Kader Saati.
+    
+    Autor: Kader Saati Team
+    Última actualización: Octubre 2025
+-->
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página principal de Kader Saati">
+    <title>Kader Saati</title>
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Reloj interactivo de navegación -->
+    <div class="clock-container">
+        <!-- SVG principal para las manecillas -->
+        <svg id="reloj" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Círculos concéntricos del reloj -->
+            <circle class="marco-reloj" cx="200" cy="200" r="185"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="180"/>
+            <circle class="marco-reloj" cx="200" cy="200" r="135"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="130"/>
+
+            <!-- Manecillas -->
+            <polygon id="segundos" points="200,200 200,130 201,130 201,200" class="manecilla"/>
+            <polygon id="minutos" points="200,200 200,120 202,120 202,200" class="manecilla"/>
+            <polygon id="horas" points="200,200 200,120 203,120 203,200" class="manecilla"/>
+            
+            <!-- Centro -->
+            <circle cx="200" cy="200" r="10" class="centro-reloj"/>
+        </svg>
+        
+        <!-- Navegación circular con enlaces -->
+        <svg id="palabras" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Dientes dorados -->
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(180, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(240, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(300, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(0, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(60, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(120, 200, 200)"/>
+            
+            <!-- Los enlaces están posicionados en un círculo -->
+            <a href="/pages/inicio.html" class="clock-link active" aria-current="page">
+                <text x="200" y="360" transform="rotate(180, 200, 200)" class="clock-text">Inicio</text>
+            </a>
+            
+            <a href="/pages/perfil.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(240, 200, 200)" class="clock-text">Perfil</text>
+            </a>
+            
+            <a href="/pages/informacion.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(300, 200, 200)" class="clock-text">Info</text>
+            </a>
+            
+            <a href="/pages/soporte.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(0, 200, 200)" class="clock-text">Soporte</text>
+            </a>
+            
+            <a href="/pages/equipo.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(60, 200, 200)" class="clock-text">Equipo</text>
+            </a>
+            
+            <a href="/pages/donativos.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(120, 200, 200)" class="clock-text">Donativos</text>
+            </a>
+        </svg>
+    </div>
+
+    <!-- Engranaje de configuración -->
+    <div class="gear-container">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Centro del engranaje -->
+            <circle cx="50" cy="50" r="36" fill="#2a2a2a"/>
+            <!-- Círculo interior para efecto de dona -->
+            <circle cx="50" cy="50" r="21" fill="#111111"/>
+            
+            <!-- Dientes del engranaje (7 dientes) -->
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(0)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(51.43)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(102.86)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(154.29)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(205.71)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(257.14)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(308.57)" fill="#2a2a2a"/>
+
+        </svg>
+    </div>
+
+    <!-- Título principal de la página -->
+    <header class="titulo">
+        <h1>Kader Saati</h1>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="news-container">
+        <!-- Noticia Destacada -->
+        <div class="panel-informativo destacado">
+            <div class="imagen-panel">
+                <img src="../Twitch.png" alt="Torneo de eSports" class="news-image">
+            </div>
+            <div class="contenido-panel">
+                <span class="badge destacado-badge">Destacado</span>
+                <h2>¡Kader Saati anuncia alianza con Twitch para torneos exclusivos!</h2>
+                <p class="news-summary">Nos complace anunciar nuestra nueva alianza estratégica con Twitch que traerá torneos exclusivos con premios en efectivo y la oportunidad de jugar contra profesionales.</p>
+                <div class="news-meta">
+                    <span class="news-category torneo">eSports</span>
+                    <span class="news-date">Hace 2 horas</span>
+                </div>
+                <button class="read-more-btn">Ver detalles</button>
+            </div>
+        </div>
+
+        <!-- Noticia 1 -->
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../maxresdefault.jpg" alt="Nuevo Peluche Kader Saati" class="news-image">
+            </div>
+            <div class="contenido-panel">
+                <h2>¡Nuevo Peluche Oficial de Kader Saati!</h2>
+                <p class="news-summary">Presentamos nuestro nuevo peluche coleccionable del equipo. ¡Edición limitada! Incluye código para skins exclusivas en nuestros torneos.</p>
+                <div class="news-meta">
+                    <span class="news-category producto">Merchandising</span>
+                    <span class="news-date">Ayer</span>
+                </div>
+                <button class="comprar-btn">Comprar ahora</button>
+            </div>
+        </div>
+
+        <!-- Noticia 2 -->
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../Black_and_white_Playstation_5_base_edition_with_controller.png" alt="Sorteo de Consolas" class="news-image">
+            </div>
+            <div class="contenido-panel">
+                <h2>¡Sorteo de 5 Consolas Next-Gen!</h2>
+                <p class="news-summary">Participa en nuestro gran sorteo por el millón de seguidores. Solo necesitas ser miembro activo de nuestra comunidad.</p>
+                <div class="news-meta">
+                    <span class="news-category sorteo">Sorteo</span>
+                    <span class="news-date">Cierra en 3 días</span>
+                </div>
+                <button class="participar-btn">¡Quiero participar!</button>
+            </div>
+        </div>
+
+        <!-- Noticia 3 -->
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../pngimg.com - red_bull_PNG1.png" alt="Patrocinio Red Bull" class="news-image">
+            </div>
+            <div class="contenido-panel">
+                <h2>Kader Saati se asocia con Red Bull eSports</h2>
+                <p class="news-summary">Nos enorgullece anunciar nuestra nueva alianza con Red Bull para patrocinar el próximo campeonato internacional de Kader Saati League.</p>
+                <div class="news-meta">
+                    <span class="news-category patrocinio">Patrocinio</span>
+                    <span class="news-date">15/11/2025</span>
+                </div>
+                <div class="app-badges">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" class="app-badge">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" class="app-badge">
+                </div>
+            </div>
+        </div>
+
+        <!-- Noticia 4 -->
+        <div class="panel-informativo">
+            <div class="imagen-panel">
+                <img src="../Twitch.png" alt="Equipo Campeón" class="news-image">
+            </div>
+            <div class="contenido-panel">
+                <span class="badge premium-badge">Premium</span>
+                <h2>¡Equipo Kader Saati Campeón del Torneo Internacional!</h2>
+                <p class="news-summary">Nuestro equipo profesional se coronó campeón en el prestigioso torneo Global eSports Championship 2025.</p>
+                <div class="news-meta">
+                    <span class="news-category victoria">Competitivo</span>
+                    <span class="news-date">10/11/2025</span>
+                </div>
+                <button class="ver-final-btn">Ver final</button>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        /* Estilos para las noticias */
+        .news-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .panel-informativo {
+            background: #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .panel-informativo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-informativo.destacado {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-informativo.destacado .imagen-panel {
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1a1a1a;
+        }
+
+        .panel-informativo.destacado .contenido-panel {
+            padding: 1.5rem;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            object-position: center;
+            background-color: #1a1a1a;
+            padding: 10px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .panel-informativo.destacado .news-image {
+            height: 300px;
+            object-fit: contain;
+            border-radius: 0;
+            padding: 20px;
+        }
+
+        .contenido-panel {
+            padding: 1.5rem;
+        }
+
+        .contenido-panel h2 {
+            margin: 0 0 1rem 0;
+            color: #fff;
+            font-size: 1.3rem;
+            line-height: 1.4;
+        }
+
+        .panel-informativo.destacado h2 {
+            font-size: 1.8rem;
+        }
+
+        .news-summary {
+            color: #bbb;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .news-category {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .torneo { background-color: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .producto { background-color: rgba(99, 102, 241, 0.2); color: #818cf8; }
+        .sorteo { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .patrocinio { background-color: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .victoria { background-color: rgba(236, 72, 153, 0.2); color: #f472b6; }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #e53e3e;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, #f6d365, #fda085);
+        }
+
+        .destacado-badge {
+            background: linear-gradient(45deg, #48bb78, #38b2ac);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .read-more-btn {
+            background-color: #2c5282;
+            color: white;
+        }
+
+        .read-more-btn:hover {
+            background-color: #2b6cb0;
+        }
+
+        .register-btn {
+            background-color: #2f855a;
+            color: white;
+        }
+
+        .participar-btn {
+            background-color: #9f1239;
+            color: white;
+        }
+
+        .participar-btn:hover {
+            background-color: #be185d;
+        }
+
+        .comprar-btn {
+            background-color: #7c3aed;
+            color: white;
+        }
+
+        .comprar-btn:hover {
+            background-color: #8b5cf6;
+        }
+
+        .ver-final-btn {
+            background-color: #c2410c;
+            color: white;
+        }
+
+        .ver-final-btn:hover {
+            background-color: #ea580c;
+        }
+
+        .app-badges {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .app-badge {
+            height: 40px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .app-badge:hover {
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .news-container {
+                max-width: 1000px;
+            }
+            
+            .panel-informativo.destacado {
+                flex-direction: column;
+            }
+            
+            .panel-informativo.destacado .imagen-panel {
+                width: 100%;
+            }
+        }
+    </style>
+    
+    <!-- Scripts -->
+    <script>
+        /**
+         * Inicialización de la página de inicio
+         * Se ejecuta cuando el DOM ha sido completamente cargado
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de inicio cargada correctamente');
+            
+            // Aquí puedes agregar cualquier inicialización específica de la página
+            // Por ejemplo, resaltar el enlace activo en la navegación
+            const currentPage = window.location.pathname.split('/').pop() || 'inicio.html';
+            console.log('Página actual:', currentPage);
+            
+            // Actualizar la fecha actual
+            const today = new Date();
+            const formattedDate = today.toLocaleDateString('es-ES', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            // Actualizar fechas en los paneles
+            document.querySelectorAll('[id^="panel-fecha"]').forEach(element => {
+                element.textContent = `Fecha: ${formattedDate}`;
+            });
+        });
+    </script>
+    
+    <!-- Script principal de la aplicación -->
+    <script src="../script.js"></script>
+</body>
+</html>

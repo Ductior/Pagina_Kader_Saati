@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- 
+    ===========================================
+    INFORMACIÓN - KADER SAATI
+    ===========================================
+    Página de información sobre la aplicación Kader Saati.
+    
+    Autor: Kader Saati Team
+    Última actualización: Octubre 2025
+-->
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página principal de Kader Saati">
+    <title>Kader Saati</title>
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Reloj interactivo de navegación -->
+    <div class="clock-container">
+        <!-- SVG principal para las manecillas -->
+        <svg id="reloj" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Círculos concéntricos del reloj -->
+            <circle class="marco-reloj" cx="200" cy="200" r="185"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="180"/>
+            <circle class="marco-reloj" cx="200" cy="200" r="135"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="130"/>
+
+            <!-- Manecillas -->
+            <polygon id="segundos" points="200,200 200,130 201,130 201,200" class="manecilla"/>
+            <polygon id="minutos" points="200,200 200,120 202,120 202,200" class="manecilla"/>
+            <polygon id="horas" points="200,200 200,120 203,120 203,200" class="manecilla"/>
+            
+            <!-- Centro -->
+            <circle cx="200" cy="200" r="10" class="centro-reloj"/>
+        </svg>
+        
+        <!-- Navegación circular con enlaces -->
+        <svg id="palabras" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Dientes dorados -->
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(180, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(240, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(300, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(0, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(60, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(120, 200, 200)"/>
+            
+            <!-- Los enlaces están posicionados en un círculo -->
+            <a href="/pages/inicio.html" class="clock-link active" aria-current="page">
+                <text x="200" y="360" transform="rotate(180, 200, 200)" class="clock-text">Inicio</text>
+            </a>
+            
+            <a href="/pages/perfil.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(240, 200, 200)" class="clock-text">Perfil</text>
+            </a>
+            
+            <a href="/pages/informacion.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(300, 200, 200)" class="clock-text">Info</text>
+            </a>
+            
+            <a href="/pages/soporte.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(0, 200, 200)" class="clock-text">Soporte</text>
+            </a>
+            
+            <a href="/pages/equipo.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(60, 200, 200)" class="clock-text">Equipo</text>
+            </a>
+            
+            <a href="/pages/donativos.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(120, 200, 200)" class="clock-text">Donativos</text>
+            </a>
+        </svg>
+    </div>
+
+    <!-- Engranaje de configuración -->
+    <div class="gear-container">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Centro del engranaje -->
+            <circle cx="50" cy="50" r="36" fill="#2a2a2a"/>
+            <!-- Círculo interior para efecto de dona -->
+            <circle cx="50" cy="50" r="21" fill="#111111"/>
+            
+            <!-- Dientes del engranaje (7 dientes) -->
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(0)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(51.43)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(102.86)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(154.29)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(205.71)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(257.14)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(308.57)" fill="#2a2a2a"/>
+
+        </svg>
+    </div>
+    <div class="titulo">
+        <h1>Kader Saati</h1>
+    </div>
+    <div class="info-container">
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                title="Video de presentación" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div class="company-info">
+            <h2>Sobre Nosotros</h2>
+            <p>Kader Saati, fue fundada el 18 de marzo de 2025, creada por Enrique Nahuel Farias como una empresa de ESports, con videojuegos estrella como "Mobile Legends: Bang Bang" y "Brawl Star", actualmente operativa sólo en el primero de ellos.
+Con múltiples equipos en constante mejora, la empresa experimenta un gran crecimiento financiero, y una ampliación constante para poder participar en torneos nacionales, buscando patrocinios de empresas mayores, tales como Coca Cola, YPF o Claro, mientras genere entretenimiento de calidad para sus espectadores. Busca generar un gancho entre los fans y las empresas, haciendo que tengan una predilección por nosotros, y relacionen directamente nuestra calidad, con las empresas asociadas, aumentando las ventas de estas últimas.</p>
+            
+            <h3 style="margin-top: 30px;">Nuestra Misión</h3>
+            <p>Generar y ofrecer entretenimiento de alta calidad en el ecosistema esports, sirviendo como una plataforma dinámica tanto para jugadores no profesionales y jóvenes talentos como para los consumidores de contenido. Nuestro propósito central es maximizar el valor y la exposición de las marcas patrocinadoras a través de una comunidad activa y apasionada.</p>
+            
+            <h3>Nuestra Visión</h3>
+            <p>Ser una organización líder y referente global en el sector de los esports, reconocida por su excelencia competitiva y su impacto en el desarrollo de talento. Aspiramos a coronar a nuestros jugadores como los mejores en cada disciplina y temporada, consolidando alianzas estratégicas duraderas con múltiples empresas para expandir nuestra influencia y sostenibilidad.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Calidad</h3>
+                    <p>Nos comprometemos a tener a los mejores jugadores, y casters carismaticos para que cada segundo de juego sea interesante.</p>
+                </div>
+                <div class="feature">
+                    <h3>Servicio al Cliente</h3>
+                    <p>Como espectador puedes esperar aprender sobre el videojuego desde las estrategias mas extrañas, mientras los casters explican cada accion que se realiza.</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Contáctanos</h3>
+            <p>¿Tienes alguna pregunta o comentario? No dudes en contactarnos a través de nuestro <a href="soporte.html">formulario de soporte</a>.</p>
+        </div>
+    </div>
+    
+    <script>
+        // Aquí podrías añadir funcionalidad adicional si es necesario
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de información cargada');
+        });
+    </script>
+    <script src="../script.js"></script>
+</body>
+</html>

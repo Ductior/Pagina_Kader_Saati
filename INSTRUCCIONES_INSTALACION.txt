@@ -1,0 +1,103 @@
+INSTRUCCIONES DE INSTALACIÓN - KADER SAATI CON MYSQL
+================================================
+
+1. INSTALACIÓN DE REQUISITOS PREVIOS
+----------------------------------
+- Node.js (versión 14 o superior)
+- MySQL Server (versión 5.7 o superior)
+- Un cliente MySQL como MySQL Workbench o DBeaver
+
+2. CONFIGURACIÓN DE LA BASE DE DATOS
+----------------------------------
+1. Abre tu cliente MySQL
+2. Ejecuta el siguiente script SQL:
+
+```sql
+CREATE DATABASE IF NOT EXISTS kader_saati;
+USE kader_saati;
+
+CREATE TABLE IF NOT EXISTS panels (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(255) NOT NULL,
+  descripcion TEXT,
+  imagen_url VARCHAR(512),
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Datos de ejemplo
+INSERT INTO panels (titulo, descripcion, imagen_url) VALUES
+('Bienvenido', 'Descripción del primer panel', 'https://via.placeholder.com/400x300'),
+('Novedades', 'Últimas actualizaciones del sitio', 'https://via.placeholder.com/400x300');
+```
+
+3. CONFIGURACIÓN DEL BACKEND
+--------------------------
+1. Abre una terminal en la carpeta del proyecto
+2. Navega a la carpeta backend:
+   ```
+   cd backend
+   ```
+3. Instala las dependencias:
+   ```
+   npm install
+   ```
+4. Configura las variables de entorno editando el archivo `.env`:
+   ```
+   DB_HOST=localhost
+   DB_USER=tu_usuario_mysql
+   DB_PASSWORD=tu_contraseña_mysql
+   DB_NAME=kader_saati
+   PORT=3000
+   ```
+
+4. INICIAR LA APLICACIÓN
+----------------------
+1. Asegúrate de que el servidor MySQL esté en ejecución
+2. En la carpeta backend, ejecuta:
+   ```
+   npm start
+   ```
+3. Abre tu navegador y ve a:
+   ```
+   http://localhost:3000
+   ```
+
+5. ESTRUCTURA DEL PROYECTO
+------------------------
+```
+Kader-saati-pagina/
+├── Inicio.html
+├── Inicio_Codigo.js
+├── Inicio_Estilo.css
+├── INSTRUCCIONES_INSTALACION.txt
+└── backend/
+    ├── config/
+    │   └── database.js
+    ├── models/
+    │   └── Panel.js
+    ├── routes/
+    │   └── panels.js
+    ├── .env
+    ├── package.json
+    └── server.js
+```
+
+6. PRÓXIMOS PASOS
+---------------
+1. Actualizar el frontend para consumir la API
+2. Agregar autenticación para el panel de administración
+3. Implementar subida de imágenes al servidor
+4. Agregar validaciones en el backend
+
+7. SOLUCIÓN DE PROBLEMAS
+----------------------
+- Si hay errores de conexión a la base de datos, verifica:
+  - Que el servidor MySQL esté en ejecución
+  - Que las credenciales en `.env` sean correctas
+  - Que el usuario tenga los permisos necesarios
+
+- Para ver los logs del servidor, revisa la consola donde ejecutaste `npm start`
+
+8. SOPORTE
+---------
+Para soporte técnico, contacta con el equipo de desarrollo.

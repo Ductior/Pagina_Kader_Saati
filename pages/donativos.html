@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!-- 
+    ===========================================
+    DONATIVOS - KADER SAATI
+    ===========================================
+    Página de donativos para apoyar el desarrollo de Kader Saati.
+    
+    Autor: Kader Saati Team
+    Última actualización: Octubre 2025
+-->
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página principal de Kader Saati">
+    <title>Kader Saati</title>
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Reloj interactivo de navegación -->
+    <div class="clock-container">
+        <!-- SVG principal para las manecillas -->
+        <svg id="reloj" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Círculos concéntricos del reloj -->
+            <circle class="marco-reloj" cx="200" cy="200" r="185"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="180"/>
+            <circle class="marco-reloj" cx="200" cy="200" r="135"/>
+            <circle class="fondo-reloj" cx="200" cy="200" r="130"/>
+
+            <!-- Manecillas -->
+            <polygon id="segundos" points="200,200 200,130 201,130 201,200" class="manecilla"/>
+            <polygon id="minutos" points="200,200 200,120 202,120 202,200" class="manecilla"/>
+            <polygon id="horas" points="200,200 200,120 203,120 203,200" class="manecilla"/>
+            
+            <!-- Centro -->
+            <circle cx="200" cy="200" r="10" class="centro-reloj"/>
+        </svg>
+        
+        <!-- Navegación circular con enlaces -->
+        <svg id="palabras" width="600" height="600" viewBox="0 0 400 400">
+            <!-- Dientes dorados -->
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(180, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(240, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(300, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(0, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(60, 200, 200)"/>
+            <rect x="195" y="320" width="10" height="20" class="menu-bg" transform="rotate(120, 200, 200)"/>
+            
+            <!-- Los enlaces están posicionados en un círculo -->
+            <a href="/pages/inicio.html" class="clock-link active" aria-current="page">
+                <text x="200" y="360" transform="rotate(180, 200, 200)" class="clock-text">Inicio</text>
+            </a>
+            
+            <a href="/pages/perfil.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(240, 200, 200)" class="clock-text">Perfil</text>
+            </a>
+            
+            <a href="/pages/informacion.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(300, 200, 200)" class="clock-text">Info</text>
+            </a>
+            
+            <a href="/pages/soporte.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(0, 200, 200)" class="clock-text">Soporte</text>
+            </a>
+            
+            <a href="/pages/equipo.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(60, 200, 200)" class="clock-text">Equipo</text>
+            </a>
+            
+            <a href="/pages/donativos.html" class="clock-link">
+                <text x="200" y="360" transform="rotate(120, 200, 200)" class="clock-text">Donativos</text>
+            </a>
+        </svg>
+    </div>
+
+    <!-- Engranaje de configuración -->
+    <div class="gear-container">
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Centro del engranaje -->
+            <circle cx="50" cy="50" r="36" fill="#2a2a2a"/>
+            <!-- Círculo interior para efecto de dona -->
+            <circle cx="50" cy="50" r="21" fill="#111111"/>
+            
+            <!-- Dientes del engranaje (7 dientes) -->
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(0)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(51.43)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(102.86)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(154.29)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(205.71)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(257.14)" fill="#2a2a2a"/>
+            <rect x="-9" y="-42" width="15" height="10" transform="translate(50 50) rotate(308.57)" fill="#2a2a2a"/>
+
+        </svg>
+    </div>
+    <div class="titulo">
+        <h1>Kader Saati</h1>
+    </div>
+    <div class="donation-container">
+        <h1>Haz una donación</h1>
+        <p>Tu apoyo nos ayuda a seguir mejorando y ofreciendo nuestros servicios. ¡Gracias por tu generosidad!</p>
+        
+        <form id="donationForm" class="donation-form">
+            <div class="form-group">
+                <label>Selecciona el monto de tu donativo</label>
+                <div class="amount-selector">
+                    <label class="amount-option">
+                        <input type="radio" name="amount" value="5">
+                        $5
+                    </label>
+                    <label class="amount-option">
+                        <input type="radio" name="amount" value="10">
+                        $10
+                    </label>
+                    <label class="amount-option">
+                        <input type="radio" name="amount" value="25">
+                        $25
+                    </label>
+                    <label class="amount-option">
+                        <input type="radio" name="amount" value="50">
+                        $50
+                    </label>
+                    <label class="amount-option">
+                        <input type="radio" name="amount" value="100">
+                        $100
+                    </label>
+                </div>
+                <div class="custom-amount">
+                    <label>O ingresa un monto personalizado</label>
+                    <input type="number" id="customAmount" placeholder="Ej: 75" min="1">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="cardNumber">Número de tarjeta</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                <div class="card-icons">
+                    <div class="card-icon">💳</div>
+                    <div class="card-icon">🔒</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label for="expiryDate">Fecha de vencimiento</label>
+                    <input type="text" id="expiryDate" placeholder="MM/AA" required>
+                </div>
+                
+                <div class="form-group" style="flex: 1;">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" placeholder="123" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+            
+            <button type="submit" class="donate-btn" id="donateButton">Donar ahora</button>
+            
+            <p class="security-note">
+                🔒 Tus donaciones son seguras. Utilizamos cifrado de grado bancario para proteger tu información.
+            </p>
+        </form>
+        
+        <div id="successMessage" class="success-message">
+            <h3>¡Gracias por tu donación!</h3>
+            <p>Hemos recibido tu donativo exitosamente. Un recibo ha sido enviado a tu correo electrónico.</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const donationForm = document.getElementById('donationForm');
+            const customAmountInput = document.getElementById('customAmount');
+            const amountRadios = document.querySelectorAll('input[name="amount"]');
+            const donateButton = document.getElementById('donateButton');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Manejar la selección de monto personalizado
+            customAmountInput.addEventListener('focus', function() {
+                amountRadios.forEach(radio => radio.checked = false);
+                updateDonateButton();
+            });
+            
+            customAmountInput.addEventListener('input', function() {
+                updateDonateButton();
+            });
+            
+            amountRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    customAmountInput.value = '';
+                    updateDonateButton();
+                });
+            });
+            
+            // Formatear número de tarjeta
+            const cardNumberInput = document.getElementById('cardNumber');
+            cardNumberInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '');
+                if (value.length > 0) {
+                    value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+                }
+                e.target.value = value;
+            });
+            
+            // Formatear fecha de vencimiento
+            const expiryDateInput = document.getElementById('expiryDate');
+            expiryDateInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+            
+            // Validar formulario
+            function updateDonateButton() {
+                const amountSelected = document.querySelector('input[name="amount"]:checked') || customAmountInput.value.trim() !== '';
+                donateButton.disabled = !amountSelected;
+            }
+            
+            // Manejar el envío del formulario
+            donationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simular procesamiento de pago
+                donateButton.disabled = true;
+                donateButton.textContent = 'Procesando...';
+                
+                // Simular tiempo de procesamiento
+                setTimeout(() => {
+                    // Mostrar mensaje de éxito
+                    donationForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Limpiar formulario después de 5 segundos
+                    setTimeout(() => {
+                        donationForm.reset();
+                        donationForm.style.display = 'flex';
+                        successMessage.style.display = 'none';
+                        donateButton.textContent = 'Donar ahora';
+                        donateButton.disabled = false;
+                    }, 5000);
+                }, 2000);
+            });
+        });
+    </script>
+        <script src="../script.js"></script>
+</body>
+</html>
